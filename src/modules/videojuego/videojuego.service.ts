@@ -8,7 +8,7 @@ export class VideojuegoService {
     private readonly VideojuegoRepository = new VideojuegoRepository();
 
     async create(data: VideojuegoDTO): Promise<Videojuego> {
-        const title = this.requireString(data?.title, "tittle");
+        const title = this.requireString(data?.title, "title");
         const description = this.requireString(data?.description, "description");
         const genre = this.requireString(data?.genre, "genre");
 
