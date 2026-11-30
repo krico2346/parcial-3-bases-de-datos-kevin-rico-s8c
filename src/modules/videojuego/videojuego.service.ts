@@ -39,12 +39,12 @@ export class VideojuegoService {
         const objectId = this.toObjectId(id);
         const changes: Partial<Videojuego> = {};
 
-        if (data.title !== undefined) changes.title = this.requireString(data.title, "name");
+        if (data.title !== undefined) changes.title = this.requireString(data.title, "title");
         if (data.description !== undefined) changes.description = this.requireString(data.description, "description");
         if (data.genre !== undefined) changes.genre = this.requireString(data.genre, "genre");
         if (data.available !== undefined) {
             if (typeof data.available !== "boolean") {
-                throw new BadRequestError("El campo 'active' debe ser booleano");
+                throw new BadRequestError("El campo 'available' debe ser booleano");
             }
             changes.available = data.available;
         }
